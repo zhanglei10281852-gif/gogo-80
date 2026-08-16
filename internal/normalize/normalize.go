@@ -226,10 +226,15 @@ func SortPoints(points []Point) {
 	})
 }
 
-// UsableBySite groups the quality-passing points by site, preserving order.
+// UsableBySite groups the quality-passing points by site, preserving order. A
+// point whose quality verdict failed (Usable is false) never reaches a group,
+// so a site whose only results failed does not appear in the map at all.
 func UsableBySite(points []Point) map[string][]Point {
 	grouped := make(map[string][]Point)
 	for _, point := range points {
+		if !point.Usable {
+			continue
+		}
 		grouped[point.SiteID] = append(grouped[point.SiteID], point)
 	}
 	return grouped
