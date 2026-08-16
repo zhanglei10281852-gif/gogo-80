@@ -230,6 +230,9 @@ func SortPoints(points []Point) {
 func UsableBySite(points []Point) map[string][]Point {
 	grouped := make(map[string][]Point)
 	for _, point := range points {
+		if !point.Usable {
+			continue
+		}
 		grouped[point.SiteID] = append(grouped[point.SiteID], point)
 	}
 	return grouped
